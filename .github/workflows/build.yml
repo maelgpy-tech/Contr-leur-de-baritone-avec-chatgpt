@@ -24,8 +24,6 @@ jobs:
         with:
           gradle-version: 9.4.0
 
-      # Si libs/ ne contient pas de jar, on télécharge l'API Baritone depuis le fork communautaire.
-      # Pour changer de fork ou de version : modifiez BARITONE_REPO / BARITONE_TAG.
       - name: Get Baritone API jar
         env:
           GH_TOKEN: ${{ github.token }}
