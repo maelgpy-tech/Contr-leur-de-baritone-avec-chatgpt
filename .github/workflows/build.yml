@@ -24,12 +24,22 @@ jobs:
         with:
           gradle-version: 9.4.0
 
-      - name: Check Baritone jar in libs/
+      # Si libs/ ne contient pas de jar, on télécharge l'API Baritone depuis le fork communautaire.
+      # Pour changer de fork ou de version : modifiez BARITONE_REPO / BARITONE_TAG.
+      - name: Get Baritone API jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BARITONE_REPO: dekrom/baritone
+          BARITONE_TAG: v1.3.0-26.1
         run: |
-          if ! ls libs/*.jar >/dev/null 2>&1; then
-            echo "::error::Aucun jar Baritone dans libs/. Ajoutez-le au dépôt (git add -f libs/baritone-*.jar)."
-            exit 1
+          mkdir -p libs
+          if ls libs/*.jar >/dev/null 2>&1; then
+            echo "Jar déjà présent dans libs/, téléchargement ignoré."
+          else
+            gh release download "$BARITONE_TAG" --repo "$BARITONE_REPO" \
+              --pattern 'baritone-api-fabric-*.jar' --dir libs
           fi
+          ls -la libs
 
       - name: Build
         run: gradle build --no-daemon
