@@ -1,0 +1,41 @@
+name: build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Set up Gradle 9.4.0
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.4.0
+
+      - name: Check Baritone jar in libs/
+        run: |
+          if ! ls libs/*.jar >/dev/null 2>&1; then
+            echo "::error::Aucun jar Baritone dans libs/. Ajoutez-le au dépôt (git add -f libs/baritone-*.jar)."
+            exit 1
+          fi
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: baritone-ai
+          path: build/libs/*.jar
