@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "baritone_ai",
+  "version": "${version}",
+  "name": "Baritone AI",
+  "description": "Pilote Baritone en langage naturel via l'API OpenAI.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.baritoneai.BaritoneAiMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.1",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "baritone": "*"
+  }
+}

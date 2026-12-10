@@ -1,0 +1,33 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+base.archivesName = project.archives_base_name
+
+repositories {
+    // L'API Baritone pour 26.x est fournie sous forme de jar local (libs/)
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Jar baritone-api (ou "standalone") compatible avec votre version de Minecraft
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    // Pour tester en dev, décommentez :
+    // runtimeOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
